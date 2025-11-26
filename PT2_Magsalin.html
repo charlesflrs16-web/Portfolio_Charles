@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Charles Magsalin — Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+    <div class="container nav-row">
+
+        <a class="brand" href="#welcome" aria-label="Home">
+            <img src="CM%20LOGO%20(4).png" alt="Charles Magsalin Logo" class="brand-logo">
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+            <ul class="nav">
+                <li><a class="nav-link" href="#welcome">Home</a></li>
+                <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link" href="#projects">Work</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main id="main-content">
+
+    <section id="welcome" class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="visually-hidden">Welcome</h1>
+        <img src="FORBGCM2.1.png" alt="" class="hero-bg" aria-hidden="true" />
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container about-grid">
+
+            <div class="about-text">
+                <h2 id="about-title" class="section-title">About Me</h2>
+                <p>
+                    Hello and welcome! My name is Charles Magsalin,
+                    and I’m excited to share my creative journey with you.
+                    I’m a passionate artist and graphic designer with a deep love for drawing and. My interest in art began at
+                    a young age and has grown into a lifelong pursuit of creativity and design. I’m originally from Taguig City, Philippines,
+                    and I’m currently pursuing my BS in Entertainment and Multimedia Computing at Jose Rizal University. My goal is to build a
+                    career where I can combine artistry with technology to bring fresh, impactful ideas to life. I’m always eager to take on new
+                    challenges and collaborate with other creative minds. If you’re looking for someone dedicated, imaginative, and ready to create
+                    meaningful designs, I’d love to connect with you.
+                </p>
+            </div>
+
+            <div class="about-softwares">
+                <h2 class="section-title">Softwares</h2>
+
+                <div class="software-grid">
+                    <img src="ps.png" alt="Adobe Photoshop">
+                    <img src="figma.png" alt="Figma">
+                    <img src="procreate.png" alt="Procreate">
+                    <img src="premiere.png" alt="Adobe Premiere Pro">
+                    <img src="canva.png" alt="Canva">
+                    <img src="blender.png" alt="Blender">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="container">
+            <h2 id="projects-title" class="section-title">Works</h2>
+
+            <div class="work-grid">
+
+                <div class="work-card">
+                    <img src="CL2.png" alt="Project 1">
+                    <h3 class="work-title">Charles Leclerc Monza 2024</h3>
+                    <p class="work-desc">
+                        A dynamic poster capturing Charles Leclerc’s fierce performance at the 2024 Italian Grand Prix.
+                        Designed to reflect the intensity of Ferrari’s home race, the artwork highlights the dust, speed,
+                        and determination that defined his battle through a high-pressure weekend in front of the Tifosi.
+                    </p>
+                </div>
+
+                <div class="work-card">
+                    <img src="CLF.png" alt="Project 2">
+                    <h3 class="work-title">Charles Leclerc Monaco 2024</h3>
+                    <p class="work-desc">
+                        A cinematic tribute to Charles Leclerc’s emotional 2024 Monaco Grand Prix victory—his long-awaited home triumph.
+                        The double-exposure composition emphasizes the personal weight of the moment, blending nostalgia, pride,
+                        and the focused resolve that carried him through the weekend.
+                    </p>
+                </div>
+
+                <div class="work-card">
+                    <img src="TZU%20POSTER.png" alt="Project 2">
+                    <h3 class="work-title">TWICE Tzuyu (Coldplay Opening)</h3>
+                    <p class="work-desc">
+                        A bold metal-style poster edit inspired by TWICE’s Tzuyu during the Coldplay opening show
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section alt" aria-labelledby="contact-title">
+        <div class="container site-footer">
+            <h2 id="contact-title" class="section-title">Contact</h2>
+
+            <div class="contact-block">
+                <ul class="contact-list">
+                    <li><a href="tel:+639772409651"> +63 977 240 6789</a></li>
+                    <li><a href="mailto:charlesflrs16@gmail.com">charlesflrs16@gmail.com</a></li>
+                    <li><a href="https://www.instagram.com/charlesflrs_" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                </ul>
+            </div>
+
+            <p>© <span id="year"></span> Charles Magsalin</p>
+
+            <img src="MIMIKYU.gif" alt="Mimikyu" class="mimikyu-contact">
+        </div>
+
+    </section>
+
+</main>
+<script>
+    // Year auto-update
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+    // Scroll reveal animation for About section
+    const aboutItems = document.querySelectorAll('.about-text, .about-softwares');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    aboutItems.forEach(item => observer.observe(item));
+</script>
+</body>
+</html>
